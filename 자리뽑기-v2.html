@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff9e9"><meta name="description" content="기니피그와 꿀꿀이의 작은 교실 — 17명 랜덤 자리 뽑기 버전 2"><title>랜덤자리뽑기 V2 · 기니피그와 꿀꿀이의 작은 교실</title><style>
+:root{color-scheme:light;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:#584c3e;background:#fff9e9;font-synthesis:none}
+*{box-sizing:border-box}body{position:relative;margin:0;min-height:100vh;background:radial-gradient(#d6bc8c33 .9px,transparent 1px) 0 0/8px 8px,#fff9e9}button{font:inherit}.svg-library{position:absolute;width:0;height:0;overflow:hidden}
+.world{position:absolute;inset:0;min-height:100%;overflow:hidden;pointer-events:none;z-index:0}.world:after{content:"";position:absolute;bottom:0;left:-10%;width:120%;height:150px;border-radius:50% 50% 0 0;background:#e5edc9;z-index:-1}.page{position:relative;width:min(100% - 40px,960px);margin:0 auto;padding:25px 0 32px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:1.08rem;letter-spacing:-.04em}.brand-mark{display:grid;place-items:center;background:#f5cf72;border:2px solid #806748;width:36px;height:36px;border-radius:12px;transform:rotate(-7deg);font-size:1.3rem}.class-count{font-size:.9rem;font-weight:700;background:#fffdf6;border:1.5px dashed #c3af8c;padding:8px 13px;border-radius:30px}.class-count b{color:#9b7042;margin-left:7px}
+.intro{position:relative;text-align:center;padding:8px 0 0;margin:0 auto;max-width:840px}.eyebrow{display:inline-block;font-size:.88rem;font-weight:800;letter-spacing:.05em;color:#7b684e;background:#f9e9ae;padding:7px 18px;transform:rotate(-2deg);clip-path:polygon(2% 0,98% 3%,100% 91%,0 100%)}h1{font-size:clamp(1.85rem,4.5vw,3.1rem);letter-spacing:-.065em;line-height:1.3;margin:17px 0 9px;font-weight:900;color:#584b3c}h1 em{font-style:normal;color:#578573;position:relative}h1 em:after{content:"";position:absolute;bottom:-5px;left:0;right:0;border-bottom:4px solid #aec7a4;border-radius:50%}.intro p{font-size:1rem;line-height:1.8;margin:0;color:#82715b}.hero-friend{position:absolute;width:150px;top:3px}.hero-friend.left{left:-58px;transform:rotate(-9deg)}.hero-friend.right{right:-58px;transform:rotate(8deg)}.friend-note{position:absolute;font-size:.85rem;font-weight:700;color:#927958;top:0}.friend-note.left{left:-25px;transform:rotate(-12deg)}.friend-note.right{right:-22px;transform:rotate(9deg)}
+.actions{display:flex;justify-content:center;gap:12px;margin:25px 0 32px}.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 23px;border:2px solid #7e6749;border-radius:17px;font-size:1rem;font-weight:800;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 0 #7e6749}.primary{background:#f6ce6f;color:#57462d}.secondary{background:#fffdf6;border-color:#d1c0a1;color:#73644f;box-shadow:0 4px 0 #d1c0a1}.secondary:disabled{opacity:.55;cursor:not-allowed}.action:hover:not(:disabled){transform:translateY(-2px)}.action:active:not(:disabled){transform:translateY(3px);box-shadow:none}.action:focus-visible{outline:3px solid #578573;outline-offset:5px}.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:relative;max-width:830px;margin:auto;background:#fffefa;border:2px solid #d6c3a2;border-radius:27px;padding:25px 38px 20px;box-shadow:0 7px 0 #e9d8b7,0 15px 35px #87724a0a}.sheet:before,.sheet:after{content:"";position:absolute;top:-12px;width:84px;height:26px;background:repeating-linear-gradient(90deg,#b7cbb185 0 9px,#d2dfc285 9px 18px);transform:rotate(-9deg);left:45px}.sheet:after{left:auto;right:45px;transform:rotate(8deg);background:repeating-linear-gradient(90deg,#f4c3bc99 0 9px,#f9d6cd99 9px 18px)}.sheet-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:19px}.sheet-title{font-size:1.2rem;margin:0;letter-spacing:-.04em}.sheet-title:before{content:"✿";color:#dea861;margin-right:8px}.sheet-caption{font-size:.88rem;color:#8a7c68}.teacher-area{display:flex;justify-content:center;margin-bottom:16px}.teacher-desk{display:grid;place-items:center;min-width:166px;height:46px;background:#e0ecd9;color:#54745b;border:2px solid #97b38d;border-bottom-width:4px;border-radius:12px;font-weight:800;font-size:1rem;transform:rotate(-1deg)}.front-line{height:1px;border-top:2px dashed #e9dfcc;margin-bottom:20px}.rows{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.seat-row{min-width:0;display:flex;justify-content:center;gap:15px}.seat{min-width:0;display:grid;place-items:center;width:min(18%,118px);aspect-ratio:1.6;min-height:64px;background:#fcf4dc;border:2px solid #dfc788;border-bottom-width:5px;border-radius:17px;color:#736247;font-size:clamp(1.8rem,4vw,2.65rem);font-weight:850;line-height:1;font-variant-numeric:tabular-nums;transition:background .2s,transform .2s}.seat-row:nth-child(2) .seat{background:#f9e6e5;border-color:#dfb8bb}.seat-row:nth-child(3) .seat{background:#e9efdf;border-color:#b9cca8}.seat-row:nth-child(4) .seat{background:#e5eef4;border-color:#b3cad9}.seat.empty{color:#c4b081;border-style:dashed;border-bottom-width:2px}.seat-row:nth-child(2) .empty{color:#c6a0a7}.seat-row:nth-child(3) .empty{color:#a3b790}.seat-row:nth-child(4) .empty{color:#9eb7c8}.seat.filled{color:#534a40}.seat.just-drawn{animation:pop .35s both}@keyframes pop{from{transform:rotate(-5deg) scale(.8);opacity:.4}to{transform:rotate(0) scale(1);opacity:1}}.sheet-footer{text-align:center;color:#8e806a;font-size:.88rem;margin:20px 0 0}.bottom-note{text-align:center;margin:25px 0 0;font-size:.85rem;color:#8c8267;letter-spacing:.03em}.bottom-note span{display:inline-block;color:#c89869;margin:0 8px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.garden-friend{position:absolute;width:205px;bottom:38px}.garden-friend.left{left:max(5px,calc(50% - 665px));transform:rotate(-8deg)}.garden-friend.right{right:max(5px,calc(50% - 665px));transform:rotate(8deg)}.flower{position:absolute;width:58px;color:#edbcb7}.flower.one{bottom:18px;left:calc(50% - 540px);transform:rotate(-12deg)}.flower.two{bottom:18px;right:calc(50% - 540px);color:#fcf7eb;transform:rotate(8deg)}.cloud{position:absolute;width:130px;height:38px;background:#fffef8;border:2px solid #eee5ce;border-radius:50px;top:170px}.cloud:before{content:"";position:absolute;width:49px;height:47px;left:23px;top:-27px;border-radius:50%;background:#fffef8;border-top:2px solid #eee5ce}.cloud.left{left:3%;transform:rotate(-9deg)}.cloud.right{right:3%;top:260px;transform:rotate(5deg)}.sun{position:absolute;right:6%;top:40px;width:62px;height:62px;border:8px dotted #e9bd60;border-radius:50%;background:#f9df8c;background-clip:padding-box;transform:rotate(12deg)}.sun:before{content:"·ᴗ·";position:absolute;inset:6px 0;text-align:center;color:#9f7a44;font-size:22px}.sprinkle{position:absolute;font-size:35px;color:#adc6aa;top:340px;left:5%;transform:rotate(15deg)}.sprinkle.right{left:auto;right:5%;top:460px;color:#e5ac9f}
+@media(min-width:1400px){.garden-friend{width:220px}}
+@media(max-width:1100px){.garden-friend{width:115px;bottom:5px}.cloud{opacity:.6}.flower{display:none}.hero-friend{width:110px;top:25px}.hero-friend.left{left:0}.hero-friend.right{right:0}.friend-note.left{left:20px}.friend-note.right{right:20px}.intro{padding-left:95px;padding-right:95px}}
+@media(max-width:700px){.page{width:calc(100% - 24px);padding:18px 0 25px}.topbar{margin-bottom:16px}.brand{font-size:.95rem;gap:7px}.class-count{font-size:.8rem;padding:7px 9px}.class-count b{margin-left:4px}.intro{padding:0}.eyebrow{font-size:.78rem}.intro h1{margin-top:15px;font-size:clamp(1.6rem,6.1vw,2.2rem)}.intro p{font-size:.9rem;padding:0 30px;line-height:1.7}.hero-friend{position:relative;width:86px;top:auto!important;display:inline-block;margin:5px 25px -5px;vertical-align:bottom}.hero-friend.left{left:auto}.hero-friend.right{right:auto}.friend-note{display:none}.actions{margin:16px 0 28px;gap:10px}.action{min-height:49px;padding:0 18px;font-size:.94rem}.sheet{padding:23px 10px 18px;border-radius:21px}.sheet:before,.sheet:after{width:61px;height:22px}.sheet-header{padding:0 6px;gap:5px}.sheet-title{font-size:1rem}.sheet-caption{font-size:.78rem}.teacher-desk{min-width:135px;height:41px;font-size:.9rem}.front-line{margin-bottom:16px}.seat{width:18%;min-height:0;aspect-ratio:1.07;border-radius:12px;font-size:clamp(1.5rem,6.5vw,2.3rem)}.seat-row{gap:6px}.rows{gap:9px}.sheet-footer{font-size:.8rem;line-height:1.6;margin-top:17px}.bottom-note{font-size:.75rem;margin-top:24px}.garden-friend{display:none}.cloud,.sun,.sprinkle{display:none}.world:after{height:110px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@page{size:A4 portrait;margin:15mm}@media print{:root,body{background:white!important;color:#000}.world,.svg-library,.topbar,.intro,.actions,.bottom-note,.sheet-footer{display:none!important}.page{width:100%;max-width:none;padding:0;margin:0}.sheet{max-width:none;border:0;border-radius:0;padding:0;box-shadow:none}.sheet:before,.sheet:after{display:none}.sheet-header{margin-bottom:24mm}.sheet-title{font-size:20pt}.sheet-title:before{display:none}.sheet-caption{color:#444}.teacher-desk{transform:none;background:white;color:#000;border:2px solid #444;height:17mm;font-size:15pt}.teacher-area{margin-bottom:10mm}.front-line{margin-bottom:12mm;border-color:#bbb}.rows{gap:7mm}.seat-row{gap:4mm}.seat{width:29mm;min-height:23mm;border:2px solid #555!important;border-radius:3mm;background:white!important;color:#000!important;font-size:26pt;animation:none}}
+</style></head><body><svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="guinea" viewBox="0 0 240 210">
+ <ellipse cx="120" cy="190" rx="88" ry="10" fill="#d5cfad" opacity=".4"/>
+ <g stroke="#74543e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M55 166l-5 20q13 9 27 0l4-16M157 170l4 17q15 8 26-1l-5-21" fill="#f3bca2"/>
+ <path d="M30 130C29 76 55 40 116 43c61-3 96 33 95 91 2 39-28 52-88 51-61 2-94-15-93-55Z" fill="#fff5dc"/>
+ <path d="M33 129c-1-42 18-76 52-83 21 13 23 35 14 54-10 26-43 19-42 51-15 5-21-2-24-22Z" fill="#c89563" stroke="none"/>
+ <path d="M52 60c-15-27 4-43 25-26 7 7 11 17 8 26M161 55c3-24 20-32 31-17 7 11 4 23-3 30" fill="#d5a27b"/>
+ <path d="M61 48q8-11 15 3M173 49q7-11 10 3" fill="none" stroke="#b67d62"/>
+ <ellipse cx="76" cy="115" rx="5" ry="7" fill="#493d35" stroke="none"/><ellipse cx="158" cy="109" rx="5" ry="7" fill="#493d35" stroke="none"/>
+ <ellipse cx="61" cy="134" rx="16" ry="9" fill="#f2b2a3" stroke="none"/><ellipse cx="177" cy="129" rx="16" ry="9" fill="#f2b2a3" stroke="none"/>
+ <path d="m110 130 10 1-5 6Z" fill="#be806a" stroke="#be806a"/><path d="M115 137v7m-8 0q8 7 16-1" fill="none"/>
+ <path d="M115 148v9h8v-11" fill="#fff" stroke-width="2"/>
+ <path d="m43 141 17 1m-14 9 16-4m115-9 17-4m-16 13 17 2" fill="none" stroke-width="2.5"/>
+ </g>
+ <path d="M108 28q-5-18 7-21m1 22q7-17 16-12" stroke="#80a66c" stroke-width="5" stroke-linecap="round" fill="none"/>
+</symbol>
+<symbol id="pig" viewBox="0 0 240 210">
+ <ellipse cx="120" cy="190" rx="88" ry="10" fill="#d5cfad" opacity=".4"/>
+ <g stroke="#936166" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M203 140c30 5 25-26 12-20-13 6-4 22 12 13" fill="none"/>
+ <path d="m58 169-3 18q12 8 24-1l4-13m74-1 4 15q12 7 24-2l-4-17" fill="#e8a0aa"/>
+ <path d="M30 132C27 77 62 44 120 44s91 35 91 87c1 41-37 55-89 54-53 1-91-10-92-53Z" fill="#fac4cc"/>
+ <path d="M51 73 43 27q1-13 15-4l38 30M152 52l34-30q11-8 12 5l-3 49" fill="#fac4cc"/>
+ <path d="m55 39 6 22 18-7m91-1 14-15 1 24" fill="#e79aa9" stroke="none"/>
+ <ellipse cx="78" cy="107" rx="4.5" ry="6" fill="#503d3f" stroke="none"/><ellipse cx="162" cy="113" rx="4.5" ry="6" fill="#503d3f" stroke="none"/>
+ <ellipse cx="58" cy="132" rx="16" ry="9" fill="#ef99ac" stroke="none"/><ellipse cx="184" cy="137" rx="16" ry="9" fill="#ef99ac" stroke="none"/>
+ <ellipse cx="121" cy="135" rx="29" ry="22" fill="#f1a6b5" stroke-width="3"/>
+ <ellipse cx="111" cy="134" rx="3" ry="5" fill="#98616c" stroke="none"/><ellipse cx="132" cy="135" rx="3" ry="5" fill="#98616c" stroke="none"/>
+ <path d="M115 165q8 5 14-1" fill="none" stroke-width="3"/>
+ </g>
+ <g fill="#e8b846"><ellipse cx="121" cy="29" rx="6" ry="12"/><ellipse cx="121" cy="29" rx="6" ry="12" transform="rotate(60 121 29)"/><ellipse cx="121" cy="29" rx="6" ry="12" transform="rotate(120 121 29)"/><circle cx="121" cy="29" r="5" fill="#fff6cc"/></g>
+</symbol>
+<symbol id="flower" viewBox="0 0 80 100"><path d="M40 48v45M40 76q-23 0-23-16 21 0 23 16m0 8q21-1 23-18-20 0-23 18" stroke="#85a477" stroke-width="4" fill="#a9c792" stroke-linecap="round"/><g fill="currentColor"><circle cx="40" cy="18" r="14"/><circle cx="59" cy="32" r="14"/><circle cx="52" cy="54" r="14"/><circle cx="27" cy="54" r="14"/><circle cx="20" cy="32" r="14"/></g><circle cx="40" cy="37" r="12" fill="#f6d777"/><circle cx="36" cy="36" r="1.5" fill="#795d42"/><circle cx="44" cy="36" r="1.5" fill="#795d42"/><path d="M36 42q4 4 8 0" fill="none" stroke="#795d42" stroke-width="1.5"/></symbol>
+</defs></svg><div class="world" aria-hidden="true"><div class="cloud left"></div><div class="cloud right"></div><div class="sun"></div><span class="sprinkle">✧</span><span class="sprinkle right">✧</span><svg class="garden-friend left" viewBox="0 0 240 210"><use href="#pig"/></svg><svg class="garden-friend right" viewBox="0 0 240 210"><use href="#guinea"/></svg><svg class="flower one" viewBox="0 0 80 100"><use href="#flower"/></svg><svg class="flower two" viewBox="0 0 80 100"><use href="#flower"/></svg></div><main class="page">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">✿</span><span>랜덤자리뽑기</span></div>
+        <span class="class-count">우리 반 · 17명 <b>V.2</b></span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <span class="eyebrow">기니피그와 꿀꿀이의 작은 교실</span>
+        <h1 id="page-title">오늘은 <em>어디에</em> 앉을까요?</h1>
+        <p>두근두근, 오늘 내 옆자리는 누구일까?<br>1번부터 17번까지 사이좋게 자리를 뽑아요.</p>
+      <span class="friend-note left" aria-hidden="true">어… 내 자리?</span><span class="friend-note right" aria-hidden="true">나도 낄래, 꿀!</span>
+        <svg class="hero-friend left" viewBox="0 0 240 210" aria-hidden="true"><use href="#guinea"/></svg>
+        <svg class="hero-friend right" viewBox="0 0 240 210" aria-hidden="true"><use href="#pig"/></svg>
+      </section>
+
+      <div class="actions">
+        <button class="action primary" id="shuffle" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3"/><path d="m17 14 3 3-3 3"/><path d="M4 17h3c1.7 0 3-1.8 4.2-3.9M14.4 9.5C15.2 8 16 7 17 7h3"/><path d="m17 4 3 3-3 3"/></svg>
+          <span id="shuffle-label">자리 뽑기</span>
+        </button>
+        <button class="action secondary" id="print" type="button" disabled>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 15h12v6H6zM18 12h.01"/></svg>
+          인쇄하기
+        </button>
+      </div>
+
+      <section class="sheet" aria-label="교실 자리 배치표">
+        <div class="sheet-header">
+          <h2 class="sheet-title">교실 자리 배치표</h2>
+          <span class="sheet-caption">칠판을 보고 앉아요</span>
+        </div>
+        <div class="teacher-area"><div class="teacher-desk">선생님 자리 · 교탁</div></div>
+        <div class="front-line" aria-hidden="true"></div>
+        <div class="rows" id="rows"></div>
+        <p class="sheet-footer" id="sheet-footer">위의 ‘자리 뽑기’를 꾹! 누르면 내 자리가 나타나요.</p>
+      </section>
+      <p class="bottom-note">작은 교실 <span>✿</span> 함께라서 더 즐거운 우리 반</p>
+      <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+    </main><script>
+      const rowSizes = [4, 4, 4, 5];
+      const rowsElement = document.getElementById('rows');
+      const shuffleButton = document.getElementById('shuffle');
+      const shuffleLabel = document.getElementById('shuffle-label');
+      const printButton = document.getElementById('print');
+      const announcement = document.getElementById('announcement');
+      const footer = document.getElementById('sheet-footer');
+
+      for (const [rowIndex, count] of rowSizes.entries()) {
+        const row = document.createElement('div');
+        row.className = 'seat-row';
+        row.setAttribute('aria-label', `${rowIndex + 1}번째 줄`);
+        for (let i = 0; i < count; i++) {
+          const seat = document.createElement('div');
+          seat.className = 'seat empty';
+          seat.textContent = '?';
+          seat.setAttribute('aria-label', '아직 정하지 않은 자리');
+          row.append(seat);
+        }
+        rowsElement.append(row);
+      }
+
+      function randomIndex(maxInclusive) {
+        const range = maxInclusive + 1;
+        const limit = Math.floor(0x100000000 / range) * range;
+        const number = new Uint32Array(1);
+        do { crypto.getRandomValues(number); } while (number[0] >= limit);
+        return number[0] % range;
+      }
+
+      function shuffleNumbers() {
+        const numbers = Array.from({ length: 17 }, (_, i) => i + 1);
+        for (let i = numbers.length - 1; i > 0; i--) {
+          const j = randomIndex(i);
+          [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+        }
+        return numbers;
+      }
+
+      shuffleButton.addEventListener('click', () => {
+        const numbers = shuffleNumbers();
+        const seats = rowsElement.querySelectorAll('.seat');
+        seats.forEach((seat, index) => {
+          seat.textContent = numbers[index];
+          seat.className = 'seat filled';
+          seat.setAttribute('aria-label', `${numbers[index]}번`);
+          void seat.offsetWidth;
+          seat.classList.add('just-drawn');
+          seat.style.animationDelay = `${Math.floor(index / 4) * 50}ms`;
+        });
+        shuffleLabel.textContent = '다시 섞기';
+        printButton.disabled = false;
+        footer.textContent = '1번부터 17번까지 한 자리씩 배치되었습니다.';
+        announcement.textContent = '새 자리 배치가 완료되었습니다.';
+      });
+
+      printButton.addEventListener('click', () => window.print());
+    </script></body></html>
